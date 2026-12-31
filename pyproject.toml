@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sip-mcp"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastmcp-remote-user>=0.1", "fastmcp>=3.4.17,<4", "httpx>=0.28", "websockets>=15,<17", "cryptography>=44", "uvicorn>=0.35", "pydantic-settings>=2"]
+
+[project.scripts]
+sip-mcp = "sip_mcp.server:main"
+
+[tool.uv.sources]
+fastmcp-remote-user = { path = "../fastmcp-remote-user" }
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
